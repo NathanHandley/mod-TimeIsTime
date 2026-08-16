@@ -77,6 +77,49 @@ TimeIsTime.HourOffset = 0.0
 #####################################################################################################
 TimeIsTime.StandardTimeMapIDs = ""
 
+# AcceleratedGameEventIDs
+#####################################################################################################
+# Comma delimited list of game_event ids whose schedule follows the accelerated clock instead of
+# real time.
+#
+# The core schedules a game event from its start_time plus an occurrence and a length in minutes,
+# all measured in real server time, so an event meant to happen once per game day only happens once
+# per real day however fast the in-game clock is running. A listed event is taken off the core's
+# scheduler and driven from the accelerated clock instead: it turns on when that clock reaches the
+# time of day in its start_time, and stays on for its length in game minutes.
+#
+# Example:  SpeedRate = 600.0 makes a game day 144 real seconds long. An event with start_time
+#           05:00, occurrence 1440 (daily) and length 960 (16 hours) is then on for 96 real seconds
+#           and off for 48, turning over at game 05:00 and game 21:00 every cycle.
+#
+# Note:     The database rows are never modified -- occurrence and length stay in game minutes and
+#           are simply read as such. This is why the schedule is evaluated by the module rather
+#           than by rescaling the table: the example above needs a 2.4 minute cycle, and those
+#           columns only hold whole minutes. Rounding it to 2 both drifts against the in-game clock
+#           and rounds the 960 minute length up to the occurrence, leaving the event always on.
+#
+# Note:     start_time and end_time still bound the real-world span over which the event is valid
+#           at all; only the recurrence inside that span runs on the accelerated clock. The time of
+#           day in start_time is read as a wall-clock hour, so it survives daylight saving changes.
+#
+# Note:     Only ordinary recurring events (game_event.world_event = 0) can be accelerated. World
+#           events advance through prerequisites and conditions rather than a repeating window, and
+#           events with no schedule of their own (end_time at or before start_time, meaning they
+#           are started on demand by a script or a command) are left alone. Both are skipped with a
+#           message in the server log.
+#
+# Note:     At a high SpeedRate a listed event starts and stops its spawns very frequently. If
+#           Event.Announce is enabled in worldserver.conf, an event whose `announce` column is 1 or
+#           2 will announce itself on every single turnover.
+#
+# Settings: Comma delimited game event ids and/or inclusive hyphenated ranges, or empty to leave
+#           every event on real time.
+# Default:  "" (empty)
+# Example:  TimeIsTime.AcceleratedGameEventIDs = "1,12"
+# Example:  TimeIsTime.AcceleratedGameEventIDs = "50-60,72"
+#####################################################################################################
+TimeIsTime.AcceleratedGameEventIDs = ""
+
 # RealignDate
 #####################################################################################################
 # Keep the in-game calendar date locked to the server's real date.
