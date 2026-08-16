@@ -59,6 +59,24 @@ TimeIsTime.SpeedRate = 1.0
 TimeIsTime.TimeStart = 0
 TimeIsTime.HourOffset = 0.0
 
+# StandardTimeMapIDs
+#####################################################################################################
+# Comma delimited list of map ids that keep the standard 24 hour clock. Players on these maps see
+# the server's real time at normal speed; every other map uses the accelerated SpeedRate clock.
+# The client clock switches automatically whenever a player moves between a listed and an unlisted
+# map (login, teleport, instance or battleground entry).
+#
+# Note:     These are map ids (Map.dbc), not zone or area ids. 0 = Eastern Kingdoms, 1 = Kalimdor,
+#           530 = Outland, 571 = Northrend; instances and battlegrounds each have their own map id.
+#
+# Settings: Comma delimited map ids and/or inclusive hyphenated ranges, or empty to accelerate
+#           every map.
+# Default:  "" (empty)
+# Example:  TimeIsTime.StandardTimeMapIDs = "0,1"
+# Example:  TimeIsTime.StandardTimeMapIDs = "1-400,530"
+#####################################################################################################
+TimeIsTime.StandardTimeMapIDs = ""
+
 # RealignDate
 #####################################################################################################
 # Keep the in-game calendar date locked to the server's real date.

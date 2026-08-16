@@ -1,6 +1,11 @@
 # mod-TimeIsTime
 TimeIsTime is a module for Azerothcore to adjust the day/night cycle speed in World of Warcraft 3.3.5a
 
+Maps listed in `TimeIsTime.StandardTimeMapIDs` (comma delimited map ids and/or inclusive
+hyphenated ranges, e.g. `"0,1"` or `"1-400,530"`) are exempt from the accelerated clock and keep
+standard 24 hour time; the client clock switches automatically as players move between listed and
+unlisted maps.
+
 # Settings
 - Default:  1.0 (Blizzlike)
 - 60.0  = 1 Game Day every 24   minutes
